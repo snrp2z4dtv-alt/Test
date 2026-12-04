@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChatLink 跨国兴趣娱乐社交前端演示">
+  <title>ChatLink · 跨国兴趣娱乐社交</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section id="loginPage" class="page login-page" aria-labelledby="loginTitle">
+      <div class="login-orbit login-orbit-one" aria-hidden="true"></div>
+      <div class="login-orbit login-orbit-two" aria-hidden="true"></div>
+      <div class="login-dots" aria-hidden="true"></div>
+
+      <div class="login-shell">
+        <header class="login-header">
+          <a class="brand" href="#" aria-label="ChatLink 首页">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="brand-bubble brand-bubble-one"></span>
+              <span class="brand-bubble brand-bubble-two"></span>
+            </span>
+            <span>ChatLink</span>
+          </a>
+          <div class="login-tools">
+            <label class="language-switch">
+              <span class="sr-only">界面语言</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3.5 12h17M12 3c2.2 2.5 3.3 5.5 3.3 9S14.2 18.5 12 21c-2.2-2.5-3.3-5.5-3.3-9S9.8 5.5 12 3Z" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <select id="loginLanguage" aria-label="界面语言">
+                <option value="zh-CN">简体中文</option>
+                <option value="zh-TW">繁體中文</option>
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+              </select>
+              <span class="language-chevron" aria-hidden="true"></span>
+            </label>
+            <span class="demo-badge"><span></span><b class="demo-text">互动演示</b><em class="build-no">v2.7</em></span>
+          </div>
+        </header>
+
+        <div class="login-content">
+          <div class="login-intro">
+            <p class="eyebrow">MEET · CHAT · CONNECT</p>
+            <h1 id="loginTitle">ChatLink</h1>
+            <p class="login-subtitle">跨国兴趣娱乐社交</p>
+            <p class="login-description">
+              跨越语言与距离，找到和你同频的兴趣伙伴。
+            </p>
+            <div class="language-float" aria-hidden="true">
+              <span>Hello</span><span>こんにちは</span><span>Bonjour</span><span>안녕</span>
+            </div>
+          </div>
+
+          <div class="login-card">
+            <div class="login-card-heading">
+              <p class="card-kicker">WELCOME TO CHATLINK</p>
+              <h2>选择登录方式</h2>
+              <p>开始发现与你兴趣相投的新朋友</p>
+            </div>
+
+            <div class="login-actions">
+              <button class="login-button phone-login" type="button" data-login-provider="手机号">
+                <span class="provider-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="6.8" y="2.5" width="10.4" height="19" rx="2.6" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M10 5.5h4M10.8 18.5h2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>手机号登录</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+
+              <div class="login-grid">
+                <button class="login-button" type="button" data-login-provider="微信">
+                  <span class="provider-icon wechat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9.8 4.3c-4.1 0-7.4 2.6-7.4 5.9 0 1.9 1.1 3.5 2.8 4.6l-.7 2.2 2.5-1.2c.9.2 1.8.3 2.8.3h.5a5.3 5.3 0 0 1-.3-1.7c0-3.2 3.1-5.8 6.9-5.8h.3c-.6-2.5-3.7-4.3-7.4-4.3Zm-2.5 3.1c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Zm5 0c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Z"/>
+                      <path d="M22 14.3c0-2.7-2.7-4.9-6-4.9s-6 2.2-6 4.9 2.7 4.9 6 4.9c.8 0 1.5-.1 2.2-.4l2.1 1-.6-1.8c1.4-.9 2.3-2.2 2.3-3.7Zm-8-1.3c.4 0 .8.3.8.8s-.4.8-.8.8-.8-.3-.8-.8.4-.8.8-.8Zm4 0c.4 0 .8.3.8.8s-.4.8-.8.8-.8-.3-.8-.8.4-.8.8-.8Z"/>
+                    </svg>
+                  </span>
+                  <span>微信登录</span>
+                </button>
+
+                <button class="login-button" type="button" data-login-provider="QQ">
+                  <span class="provider-icon qq-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2.6c-3.2 0-5.8 2.4-5.8 5.4 0 .9.2 1.7.5 2.4-.9 1.6-1.6 3.4-1.6 4.8 0 1.4.7 2.1 1.5 2.1.6 0 1.2-.4 1.6-1.1.3.8.8 1.6 1.5 2.2-1 .3-1.7 1-1.7 1.9 0 1.2 1.8 2.2 4 2.2s4-1 4-2.2c0-.9-.7-1.6-1.7-1.9.7-.6 1.2-1.3 1.5-2.2.4.7 1 1.1 1.6 1.1.8 0 1.5-.7 1.5-2.1 0-1.4-.7-3.2-1.6-4.8.3-.7.5-1.5.5-2.4 0-3-2.6-5.4-5.8-5.4Zm-2.2 4.1c.6 0 1 .6 1 1.3s-.4 1.3-1 1.3-1-.6-1-1.3.4-1.3 1-1.3Zm4.4 0c.6 0 1 .6 1 1.3s-.4 1.3-1 1.3-1-.6-1-1.3.4-1.3 1-1.3Z"/>
+                    </svg>
+                  </span>
+                  <span>QQ 登录</span>
+                </button>
+              </div>
+
+              <button class="login-button apple-login" type="button" data-login-provider="Apple">
+                <span class="provider-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16.9 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.8c-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.8-1.1-2.8-3.8ZM14.7 6.1c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.5 2.7-1.3Z"/>
+                  </svg>
+                </span>
+                <span>通过 Apple 登录</span>
+              </button>
+            </div>
+
+            <p class="login-note">本页面为纯前端演示，不会发起真实授权</p>
+          </div>
+        </div>
+
+        <footer class="login-footer">
+          <span>© 2026 ChatLink · v2.7</span>
+          <span>让每次相遇都有共同话题</span>
+        </footer>
+      </div>
+    </section>
+
+    <section id="registerPage" class="page register-page hidden" aria-labelledby="registerTitle">
+      <header class="register-header">
+        <a class="brand" href="#" data-go-login aria-label="返回 ChatLink 登录页">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-bubble brand-bubble-one"></span>
+            <span class="brand-bubble brand-bubble-two"></span>
+          </span>
+          <span>ChatLink</span>
+        </a>
+        <div class="register-status">
+          <span class="status-dot"></span>
+          <span>新用户资料补全</span>
+        </div>
+      </header>
+
+      <div class="register-shell">
+        <header class="register-hero">
+          <div>
+            <p class="eyebrow">YOUR CHATLINK PROFILE</p>
+            <h1 id="registerTitle">再认识你一点</h1>
+            <p>完善资料，让我们为你找到更合拍的聊天伙伴。</p>
+          </div>
+          <div class="required-note"><span>*</span> 所有项目均为必填</div>
+        </header>
+
+        <form id="profileForm" class="profile-form" novalidate>
+          <section class="form-section" aria-labelledby="basicSectionTitle">
+            <div class="section-heading">
+              <span class="section-number">01</span>
+              <div>
+                <h2 id="basicSectionTitle">关于你</h2>
+                <p>先填写基础资料，让新朋友初步认识你。</p>
+              </div>
+            </div>
+
+            <div class="field-grid field-grid-three">
+              <div class="field" data-field="nationality">
+                <label for="nationality">国籍 <span class="required">*</span></label>
+                <div class="select-wrap">
+                  <select id="nationality" name="nationality" required>
+                    <option value="">请选择国籍</option>
+                    <option value="中国">中国</option>
+                    <option value="日本">日本</option>
+                    <option value="韩国">韩国</option>
+                    <option value="新加坡">新加坡</option>
+                    <option value="泰国">泰国</option>
+                    <option value="马来西亚">马来西亚</option>
+                    <option value="印度尼西亚">印度尼西亚</option>
+                    <option value="印度">印度</option>
+                    <option value="英国">英国</option>
+                    <option value="法国">法国</option>
+                    <option value="德国">德国</option>
+                    <option value="意大利">意大利</option>
+                    <option value="西班牙">西班牙</option>
+                    <option value="葡萄牙">葡萄牙</option>
+                    <option value="俄罗斯">俄罗斯</option>
+                    <option value="美国">美国</option>
+                    <option value="加拿大">加拿大</option>
+                    <option value="墨西哥">墨西哥</option>
+                    <option value="巴西">巴西</option>
+                    <option value="澳大利亚">澳大利亚</option>
+                    <option value="新西兰">新西兰</option>
+                    <option value="南非">南非</option>
+                    <option value="阿联酋">阿联酋</option>
+                    <option value="其他">其他</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true"></span>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field" data-field="birthDate">
+                <label id="birthDateLabel">出生年月日 <span class="required">*</span></label>
+                <div class="date-selects" role="group" aria-labelledby="birthDateLabel">
+                  <div class="select-wrap">
+                    <select id="birthYear" name="birthYear" aria-label="出生年份" required>
+                      <option value="">年</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true"></span>
+                  </div>
+                  <div class="select-wrap">
+                    <select id="birthMonth" name="birthMonth" aria-label="出生月份" required>
+                      <option value="">月</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true"></span>
+                  </div>
+                  <div class="select-wrap">
+                    <select id="birthDay" name="birthDay" aria-label="出生日期" required>
+                      <option value="">日</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field" data-field="age">
+                <label for="age">年龄 <span class="required">*</span><small>自动计算</small></label>
+                <div class="input-suffix">
+                  <input id="age" name="age" type="text" placeholder="选择生日后自动生成" readonly aria-readonly="true" required>
+                  <span>岁</span>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field" data-field="gender">
+                <label id="genderLabel">性别 <span class="required">*</span></label>
+                <div class="choice-row" role="radiogroup" aria-labelledby="genderLabel">
+                  <label class="choice-pill">
+                    <input type="radio" name="gender" value="男" required>
+                    <span>男</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="gender" value="女" required>
+                    <span>女</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="gender" value="不愿透露" required>
+                    <span>不愿透露</span>
+                  </label>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field nickname-field" data-field="nickname">
+                <label for="nickname">昵称 <span class="required">*</span></label>
+                <div class="input-counter">
+                  <input id="nickname" name="nickname" type="text" maxlength="12" placeholder="2-12 个字符，不含特殊符号" autocomplete="nickname" required>
+                  <span id="nicknameCount">0 / 12</span>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="region">
+              <label id="regionLabel">所在地区 <span class="required">*</span></label>
+              <div class="region-selects" role="group" aria-labelledby="regionLabel">
+                <div class="select-wrap">
+                  <select id="province" name="province" aria-label="省份" required>
+                    <option value="">请选择省份</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true"></span>
+                </div>
+                <div class="select-wrap">
+                  <select id="city" name="city" aria-label="城市" disabled required>
+                    <option value="">请选择城市</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true"></span>
+                </div>
+                <div class="select-wrap">
+                  <select id="district" name="district" aria-label="区县" disabled required>
+                    <option value="">请选择区县</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true"></span>
+                </div>
+              </div>
+              <p class="field-error" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="form-section" aria-labelledby="interestSectionTitle">
+            <div class="section-heading">
+              <span class="section-number">02</span>
+              <div>
+                <h2 id="interestSectionTitle">你的兴趣</h2>
+                <p>选择你喜欢的沟通方式，也可以告诉我们更多。</p>
+              </div>
+            </div>
+
+            <div class="field" data-field="languages">
+              <label id="languagesLabel">常用沟通语言 <span class="required">*</span><small>可多选</small></label>
+              <div class="checkbox-chips" role="group" aria-labelledby="languagesLabel">
+                <label class="choice-chip"><input type="checkbox" name="languages" value="中文"><span>中文</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="英语"><span>英语</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="日语"><span>日语</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="韩语"><span>韩语</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="法语"><span>法语</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="德语"><span>德语</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="西班牙语"><span>西班牙语</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="葡萄牙语"><span>葡萄牙语</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="俄语"><span>俄语</span></label>
+                <label class="choice-chip"><input type="checkbox" name="languages" value="阿拉伯语"><span>阿拉伯语</span></label>
+              </div>
+              <p class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="hobbies">
+              <label id="hobbiesLabel">爱好 <span class="required">*</span><small>可多选</small></label>
+              <div class="checkbox-chips" role="group" aria-labelledby="hobbiesLabel">
+                <label class="choice-chip"><input type="checkbox" name="hobbies" value="游戏"><span>游戏</span></label>
+                <label class="choice-chip"><input type="checkbox" name="hobbies" value="聊天"><span>聊天</span></label>
+                <label class="choice-chip"><input type="checkbox" name="hobbies" value="唱歌"><span>唱歌</span></label>
+                <label class="choice-chip"><input type="checkbox" name="hobbies" value="直播"><span>直播</span></label>
+                <label class="choice-chip"><input type="checkbox" name="hobbies" value="影视"><span>影视</span></label>
+                <label class="choice-chip"><input type="checkbox" name="hobbies" value="运动"><span>运动</span></label>
+              </div>
+              <div class="custom-hobby">
+                <span aria-hidden="true">＋</span>
+                <input id="customHobby" type="text" maxlength="20" placeholder="输入其他爱好，例如：摄影、旅行" aria-label="其他爱好">
+              </div>
+              <p class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="entertainment">
+              <label id="entertainmentLabel">本次偏好娱乐方式 <span class="required">*</span></label>
+              <div class="activity-grid" role="radiogroup" aria-labelledby="entertainmentLabel">
+                <label class="activity-card">
+                  <input type="radio" name="entertainment" value="闲聊" required>
+                  <span class="activity-icon" aria-hidden="true">◦</span>
+                  <span class="activity-name">闲聊</span>
+                  <span class="activity-check">✓</span>
+                </label>
+                <label class="activity-card">
+                  <input type="radio" name="entertainment" value="组队游戏" required>
+                  <span class="activity-icon" aria-hidden="true">⌁</span>
+                  <span class="activity-name">组队游戏</span>
+                  <span class="activity-check">✓</span>
+                </label>
+                <label class="activity-card">
+                  <input type="radio" name="entertainment" value="唱歌" required>
+                  <span class="activity-icon" aria-hidden="true">♪</span>
+                  <span class="activity-name">唱歌</span>
+                  <span class="activity-check">✓</span>
+                </label>
+                <label class="activity-card">
+                  <input type="radio" name="entertainment" value="视频互动" required>
+                  <span class="activity-icon" aria-hidden="true">▣</span>
+                  <span class="activity-name">视频互动</span>
+                  <span class="activity-check">✓</span>
+                </label>
+                <label class="activity-card">
+                  <input type="radio" name="entertainment" value="一起看直播" required>
+                  <span class="activity-icon" aria-hidden="true">▶</span>
+                  <span class="activity-name">一起看直播</span>
+                  <span class="activity-check">✓</span>
+                </label>
+              </div>
+              <p class="field-error" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="form-section" aria-labelledby="matchSectionTitle">
+            <div class="section-heading">
+              <span class="section-number">03</span>
+              <div>
+                <h2 id="matchSectionTitle">速配筛选偏好</h2>
+                <p>告诉我们你期待认识怎样的新朋友。</p>
+              </div>
+            </div>
+
+            <div class="field-grid field-grid-two">
+              <div class="field" data-field="matchNationalities">
+                <label id="matchNationalitiesLabel">希望匹配国籍 <span class="required">*</span><small>可多选</small></label>
+                <div class="multi-select" id="nationalityMultiSelect">
+                  <button class="multi-select-trigger" id="nationalityTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="matchNationalitiesLabel">
+                    <span class="multi-select-value">请选择国籍</span>
+                    <span class="select-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="multi-select-menu" id="nationalityMenu" role="listbox" aria-multiselectable="true" hidden>
+                    <label><input type="checkbox" name="matchNationalities" value="中国"><span>中国</span></label>
+                    <label><input type="checkbox" name="matchNationalities" value="日本"><span>日本</span></label>
+                    <label><input type="checkbox" name="matchNationalities" value="韩国"><span>韩国</span></label>
+                    <label><input type="checkbox" name="matchNationalities" value="新加坡"><span>新加坡</span></label>
+                    <label><input type="checkbox" name="matchNationalities" value="泰国"><span>泰国</span></label>
+                    <label><input type="checkbox" name="matchNationalities" value="马来西亚"><span>马来西亚</span></label>
+                    <label><input type="checkbox" name="matchNationalities" value="欧洲国家"><span>欧洲国家</span></label>
+                    <label><input type="checkbox" name="matchNationalities" value="北美国家"><span>北美国家</span></label>
+                    <label><input type="checkbox" name="matchNationalities" value="其他国家"><span>其他国家</span></label>
+                  </div>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field" data-field="matchActivity">
+                <label for="matchActivity">希望匹配娱乐活动 <span class="required">*</span></label>
+                <div class="select-wrap">
+                  <select id="matchActivity" name="matchActivity" required>
+                    <option value="">请选择娱乐活动</option>
+                    <option value="闲聊">闲聊</option>
+                    <option value="组队游戏">组队游戏</option>
+                    <option value="唱歌">唱歌</option>
+                    <option value="视频互动">视频互动</option>
+                    <option value="一起看直播">一起看直播</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true"></span>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field-grid field-grid-two preference-row">
+              <div class="field" data-field="matchGender">
+                <label id="matchGenderLabel">希望匹配性别 <span class="required">*</span></label>
+                <div class="choice-row" role="radiogroup" aria-labelledby="matchGenderLabel">
+                  <label class="choice-pill">
+                    <input type="radio" name="matchGender" value="男" required>
+                    <span>男</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="matchGender" value="女" required>
+                    <span>女</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="matchGender" value="不限" required>
+                    <span>不限</span>
+                  </label>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field" data-field="matchAge">
+                <label id="matchAgeLabel">希望匹配年龄段 <span class="required">*</span></label>
+                <div class="age-range" role="group" aria-labelledby="matchAgeLabel">
+                  <div class="select-wrap">
+                    <select id="matchAgeMin" name="matchAgeMin" aria-label="最小年龄" required>
+                      <option value="">最低年龄</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true"></span>
+                  </div>
+                  <span class="range-separator">至</span>
+                  <div class="select-wrap">
+                    <select id="matchAgeMax" name="matchAgeMax" aria-label="最大年龄" required>
+                      <option value="">最高年龄</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section final-section" aria-labelledby="contactSectionTitle">
+            <div class="section-heading">
+              <span class="section-number">04</span>
+              <div>
+                <h2 id="contactSectionTitle">保持联系</h2>
+                <p>选择一种方式，方便未来与匹配到的新朋友交流。</p>
+              </div>
+            </div>
+
+            <div class="field" data-field="contact">
+              <label id="contactLabel">联系方式 <span class="required">*</span></label>
+              <div class="contact-row" role="group" aria-labelledby="contactLabel">
+                <div class="select-wrap contact-type">
+                  <select id="contactType" name="contactType" aria-label="联系方式类型" required>
+                    <option value="">请选择类型</option>
+                    <option value="手机号">手机号</option>
+                    <option value="微信">微信</option>
+                    <option value="QQ">QQ</option>
+                    <option value="邮箱">邮箱</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true"></span>
+                </div>
+                <input id="contactValue" name="contactValue" type="text" placeholder="请先选择联系方式类型" autocomplete="off" disabled required>
+              </div>
+              <p class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="terms-row">
+              <label class="terms-agree">
+                <input id="terms" name="terms" type="checkbox">
+                <span class="custom-checkbox" aria-hidden="true">✓</span>
+                <span>我已阅读并同意</span>
+              </label>
+              <button type="button" class="text-link" data-open-policy="用户协议">《用户协议》</button>
+              <button type="button" class="text-link" data-open-policy="隐私政策">《隐私政策》</button>
+            </div>
+            <p id="termsError" class="field-error" aria-live="polite"></p>
+          </section>
+
+          <div class="form-actions">
+            <button id="backToLogin" class="secondary-button" type="button">
+              <span aria-hidden="true">←</span>
+              返回登录
+            </button>
+            <button id="submitButton" class="primary-button" type="submit" disabled>
+              完成并进入 ChatLink
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="profileEditPage" class="page profile-edit-page hidden" aria-labelledby="profileEditTitle">
+      <header class="profile-edit-header">
+        <button id="profileBack" class="profile-back" type="button">
+          <span aria-hidden="true">←</span>
+          <span>返回大厅</span>
+        </button>
+        <span class="profile-edit-brand">ChatLink</span>
+      </header>
+
+      <div class="profile-edit-shell">
+        <header class="profile-edit-hero">
+          <p class="eyebrow">YOUR PROFILE</p>
+          <h1 id="profileEditTitle">补充个人信息</h1>
+          <p>完善头像、签名和兴趣，让更多人认识你</p>
+          <div class="profile-id-row">
+            <span>我的ID</span>
+            <strong id="profilePublicId">—</strong>
+            <button id="copyProfileId" type="button">复制</button>
+          </div>
+        </header>
+
+        <form id="profileEditForm" class="profile-edit-form" novalidate>
+          <section class="profile-card" aria-labelledby="profileAvatarTitle">
+            <div class="profile-card-heading">
+              <span class="section-number">01</span>
+              <div>
+                <h2 id="profileAvatarTitle">个人头像</h2>
+                <p>选择默认头像，或从本地上传一张</p>
+              </div>
+            </div>
+            <div class="avatar-editor">
+              <div class="avatar-preview">
+                <img id="profileAvatarPreview" src="assets/avatars/avatar-1.svg" alt="当前头像">
+              </div>
+              <div class="avatar-options">
+                <div class="avatar-choices" role="group" aria-label="默认头像">
+                  <button class="avatar-choice selected" type="button" data-default-avatar="assets/avatars/avatar-1.svg"><img src="assets/avatars/avatar-1.svg" alt="默认头像 1"></button>
+                  <button class="avatar-choice" type="button" data-default-avatar="assets/avatars/avatar-2.svg"><img src="assets/avatars/avatar-2.svg" alt="默认头像 2"></button>
+                  <button class="avatar-choice" type="button" data-default-avatar="assets/avatars/avatar-3.svg"><img src="assets/avatars/avatar-3.svg" alt="默认头像 3"></button>
+                  <button class="avatar-choice" type="button" data-default-avatar="assets/avatars/avatar-4.svg"><img src="assets/avatars/avatar-4.svg" alt="默认头像 4"></button>
+                  <button class="avatar-choice" type="button" data-default-avatar="assets/avatars/avatar-5.svg"><img src="assets/avatars/avatar-5.svg" alt="默认头像 5"></button>
+                </div>
+                <label class="upload-button" for="profileAvatarUpload">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 16V5m0 0L8 9m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>从本地上传</span>
+                </label>
+                <input id="profileAvatarUpload" type="file" accept="image/*" hidden>
+              </div>
+            </div>
+          </section>
+
+          <section class="profile-card" aria-labelledby="profileSignatureTitle">
+            <div class="profile-card-heading">
+              <span class="section-number">02</span>
+              <div>
+                <h2 id="profileSignatureTitle">个人签名</h2>
+                <p>写一句介绍自己的话</p>
+              </div>
+            </div>
+            <div class="signature-field">
+              <textarea id="profileSignature" maxlength="80" rows="3" placeholder="写一句介绍自己的话"></textarea>
+              <span id="profileSignatureCount">0 / 80</span>
+            </div>
+          </section>
+
+          <section class="profile-card" aria-labelledby="profileRegionTitle">
+            <div class="profile-card-heading">
+              <span class="section-number">03</span>
+              <div>
+                <h2 id="profileRegionTitle">所在地区</h2>
+                <p>展示你的城市，方便同城相遇</p>
+              </div>
+            </div>
+            <div class="region-selects" role="group" aria-label="所在地区">
+              <div class="select-wrap">
+                <select id="profileProvince" aria-label="省份"><option value="">请选择省份</option></select>
+                <span class="select-chevron" aria-hidden="true"></span>
+              </div>
+              <div class="select-wrap">
+                <select id="profileCity" aria-label="城市" disabled><option value="">请选择城市</option></select>
+                <span class="select-chevron" aria-hidden="true"></span>
+              </div>
+              <div class="select-wrap">
+                <select id="profileDistrict" aria-label="区县" disabled><option value="">请选择区县</option></select>
+                <span class="select-chevron" aria-hidden="true"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="profile-card" aria-labelledby="profileHobbyTitle">
+            <div class="profile-card-heading">
+              <span class="section-number">04</span>
+              <div>
+                <h2 id="profileHobbyTitle">爱好</h2>
+                <p>选择你的兴趣标签，可多选</p>
+              </div>
+            </div>
+            <div class="checkbox-chips" role="group" aria-label="爱好">
+              <label class="choice-chip"><input type="checkbox" name="profileHobbies" value="游戏"><span>游戏</span></label>
+              <label class="choice-chip"><input type="checkbox" name="profileHobbies" value="聊天"><span>聊天</span></label>
+              <label class="choice-chip"><input type="checkbox" name="profileHobbies" value="唱歌"><span>唱歌</span></label>
+              <label class="choice-chip"><input type="checkbox" name="profileHobbies" value="直播"><span>直播</span></label>
+              <label class="choice-chip"><input type="checkbox" name="profileHobbies" value="影视"><span>影视</span></label>
+              <label class="choice-chip"><input type="checkbox" name="profileHobbies" value="运动"><span>运动</span></label>
+            </div>
+            <div class="custom-hobby">
+              <span aria-hidden="true">＋</span>
+              <input id="profileCustomHobby" type="text" maxlength="20" placeholder="输入其他爱好，例如：摄影、旅行" aria-label="其他爱好">
+            </div>
+          </section>
+
+          <div class="profile-actions">
+            <button id="profileSave" class="primary-button" type="submit">保存资料</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="lobbyPage" class="page lobby-page hidden" aria-label="ChatLink 大厅">
+      <header class="lobby-topbar">
+        <div class="lobby-topbar-inner">
+          <a class="brand lobby-brand" href="#" aria-label="ChatLink 首页">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="brand-bubble brand-bubble-one"></span>
+              <span class="brand-bubble brand-bubble-two"></span>
+            </span>
+            <span>ChatLink</span>
+          </a>
+          <span class="lobby-build-no">v2.7</span>
+
+          <label class="lobby-search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input id="lobbySearch" type="search" placeholder="搜索房间或搭子" aria-label="搜索房间或搭子" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lobbySearchSuggest" autocomplete="off">
+            <div id="lobbySearchSuggest" class="lobby-search-suggest" role="listbox" aria-label="搜索建议" hidden></div>
+          </label>
+
+          <nav class="lobby-actions" aria-label="全局导航">
+            <button id="openMoments" class="lobby-icon-button lobby-nav-button" type="button" aria-label="动态">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M4 10h16M9 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <span>动态</span>
+            </button>
+            <button id="openFriends" class="lobby-icon-button lobby-nav-button" type="button" aria-label="好友">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M3.5 19c.6-3 2.6-4.8 5.5-4.8s4.9 1.8 5.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M16 9.5a2.8 2.8 0 0 1 4.5 2.2c0 1.8-1.3 3.1-3.4 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <span>好友</span>
+            </button>
+            <button id="openClan" class="lobby-icon-button lobby-nav-button" type="button" aria-label="战队">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.5 20 7v5.5c0 4-3.2 6.8-8 8-4.8-1.2-8-4-8-8V7l8-3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="m8.5 12 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>战队</span>
+            </button>
+            <button id="openMessages" class="lobby-icon-button" type="button" aria-label="消息">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 5.5h14a1.6 1.6 0 0 1 1.6 1.6v8.4a1.6 1.6 0 0 1-1.6 1.6H9.2L5 20v-4.5A1.6 1.6 0 0 1 3.4 14V7.1A1.6 1.6 0 0 1 5 5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+              <span id="messageBadge" class="lobby-badge" aria-hidden="true">0</span>
+            </button>
+            <button id="openSettings" class="lobby-icon-button" type="button" aria-label="设置">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M19 13.4v-2.8l-2-.7a6.7 6.7 0 0 0-.5-1.2l1-1.8-2-2-1.8 1a6.7 6.7 0 0 0-1.2-.5L11.7 3h-2.8l-.7 2a6.7 6.7 0 0 0-1.2.5l-1.8-1-2 2 1 1.8a6.7 6.7 0 0 0-.5 1.2l-2 .7v2.8l2 .7c.1.4.3.8.5 1.2l-1 1.8 2 2 1.8-1c.4.2.8.4 1.2.5l.7 2h2.8l.7-2c.4-.1.8-.3 1.2-.5l1.8 1 2-2-1-1.8c.2-.4.4-.8.5-1.2l2-.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            </button>
+            <div class="lobby-avatar-menu">
+              <button id="openProfile" class="lobby-avatar" type="button" aria-label="个人中心">
+                <span class="lobby-avatar-text">Y</span>
+                <i aria-hidden="true"></i>
+              </button>
+              <div id="profileMenu" class="profile-menu" hidden>
+                <button type="button" data-profile-menu="home">个人主页</button>
+                <button type="button" data-profile-menu="publish">发布动态</button>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <div class="lobby-shell">
+        <nav class="lobby-tabs" role="tablist" aria-label="大厅导航">
+          <button id="lobbyTabMatch" class="lobby-tab active" type="button" role="tab" aria-selected="true" aria-controls="lobbyMatch" tabindex="0" data-lobby-tab="match">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m4.5 16.5 4.7-4.7 3.2 3.2L18 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15.5 9.5h2.6v2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>速配</span>
+          </button>
+          <button id="lobbyTabRooms" class="lobby-tab" type="button" role="tab" aria-selected="false" aria-controls="lobbyRooms" tabindex="-1" data-lobby-tab="rooms">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+            <span>房间广场</span>
+          </button>
+          <button id="lobbyTabPartners" class="lobby-tab" type="button" role="tab" aria-selected="false" aria-controls="lobbyPartners" tabindex="-1" data-lobby-tab="partners">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M3.5 19c.6-3 2.6-4.8 5.5-4.8s4.9 1.8 5.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M16 14.7c1.9.3 3.3 1.4 3.9 3.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>搭子发现</span>
+          </button>
+        </nav>
+
+        <section id="lobbyMatch" class="lobby-panel active" role="tabpanel" aria-labelledby="lobbyTabMatch">
+          <div class="match-stage">
+            <div class="match-halo" aria-hidden="true"></div>
+            <div class="match-orbit" aria-hidden="true">
+              <span class="match-spark spark-one">✦</span>
+              <span class="match-spark spark-two">✧</span>
+              <span class="match-spark spark-three">☆</span>
+            </div>
+            <div class="quick-match-panel">
+              <p class="match-title">遇见此刻想聊的人</p>
+              <p class="match-subtitle">设置筛选条件，开始一场同频对话</p>
+
+              <div class="quick-match-filters">
+                <label class="quick-field">
+                  <span>目标国家</span>
+                  <div class="select-wrap">
+                    <select id="quickCountry">
+                      <option value="不限">不限</option>
+                      <option value="日本">日本</option>
+                      <option value="韩国">韩国</option>
+                      <option value="美国">美国</option>
+                      <option value="法国">法国</option>
+                      <option value="德国">德国</option>
+                      <option value="西班牙">西班牙</option>
+                      <option value="巴西">巴西</option>
+                      <option value="澳大利亚">澳大利亚</option>
+                      <option value="印度">印度</option>
+                      <option value="挪威">挪威</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true"></span>
+                  </div>
+                </label>
+
+                <label class="quick-field">
+                  <span>娱乐类型</span>
+                  <div class="select-wrap">
+                    <select id="quickActivity">
+                      <option value="不限">不限</option>
+                      <option value="闲聊">闲聊</option>
+                      <option value="组队游戏">组队游戏</option>
+                      <option value="唱歌">唱歌</option>
+                      <option value="视频互动">视频互动</option>
+                      <option value="一起看直播">一起看直播</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true"></span>
+                  </div>
+                </label>
+
+                <div class="quick-field">
+                  <span>年龄区间</span>
+                  <div class="age-range quick-age">
+                    <div class="select-wrap">
+                      <select id="quickAgeMin" aria-label="最小年龄"><option value="18">18</option></select>
+                      <span class="select-chevron" aria-hidden="true"></span>
+                    </div>
+                    <span class="range-separator">至</span>
+                    <div class="select-wrap">
+                      <select id="quickAgeMax" aria-label="最大年龄"><option value="35">35</option></select>
+                      <span class="select-chevron" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="quick-field">
+                  <span>目标性别</span>
+                  <div class="choice-row quick-gender">
+                    <label class="choice-pill">
+                      <input type="radio" name="quickGender" value="男">
+                      <span>男</span>
+                    </label>
+                    <label class="choice-pill">
+                      <input type="radio" name="quickGender" value="女">
+                      <span>女</span>
+                    </label>
+                    <label class="choice-pill">
+                      <input type="radio" name="quickGender" value="不限" checked>
+                      <span>不限</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button id="quickMatch" class="match-button" type="button">
+                <span class="match-button-label">开始速配</span>
+                <span class="match-button-go" aria-hidden="true">MATCH</span>
+              </button>
+              <button id="adjustPreference" class="match-preference" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M10 14v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>调整匹配偏好</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="lobbyRooms" class="lobby-panel" role="tabpanel" aria-labelledby="lobbyTabRooms" hidden>
+          <div class="lobby-panel-head">
+            <div>
+              <h2>推荐房间</h2>
+              <p>挑一个感兴趣的房间，随时加入</p>
+            </div>
+            <div class="lobby-filters" role="group" aria-label="房间筛选">
+              <button class="filter-chip active" type="button" data-room-filter="全部">全部</button>
+              <button class="filter-chip" type="button" data-room-filter="唱歌">唱歌</button>
+              <button class="filter-chip" type="button" data-room-filter="游戏">游戏</button>
+              <button class="filter-chip" type="button" data-room-filter="直播">直播</button>
+              <button class="filter-chip" type="button" data-room-filter="聊天">聊天</button>
+            </div>
+          </div>
+
+          <div class="room-grid">
+            <article class="lobby-card room-card" data-room-category="唱歌" data-room-id="room1" data-room-number="10001" data-room-peer="m2">
+              <div class="room-cover cover-violet"><span aria-hidden="true">🎤</span><b class="room-live">LIVE</b></div>
+              <div class="room-body">
+                <div class="room-title-row">
+                  <h3>Seoul K-pop Night</h3>
+                  <span class="flag" title="韩国">🇰🇷</span>
+                </div>
+                <div class="room-tags"><span>唱歌</span><span>韩语</span></div>
+                <div class="room-meta">
+                  <span class="room-number">#10001</span>
+                  <span class="room-host"><i>Y</i> Yuna</span>
+                  <span class="room-online"><i class="online-dot"></i><b>28</b><span> 人在线</span></span>
+                </div>
+                <button class="join-button" type="button">加入</button>
+              </div>
+            </article>
+
+            <article class="lobby-card room-card" data-room-category="游戏" data-room-id="room2" data-room-number="10002" data-room-peer="m3">
+              <div class="room-cover cover-blue"><span aria-hidden="true">🎮</span><b class="room-live">LIVE</b></div>
+              <div class="room-body">
+                <div class="room-title-row">
+                  <h3>Casual Co-op Night</h3>
+                  <span class="flag" title="美国">🇺🇸</span>
+                </div>
+                <div class="room-tags"><span>游戏</span><span>英语</span></div>
+                <div class="room-meta">
+                  <span class="room-number">#10002</span>
+                  <span class="room-host"><i>L</i> Leo</span>
+                  <span class="room-online"><i class="online-dot"></i><b>16</b><span> 人在线</span></span>
+                </div>
+                <button class="join-button" type="button">加入</button>
+              </div>
+            </article>
+
+            <article class="lobby-card room-card" data-room-category="聊天" data-room-id="room3" data-room-number="10003" data-room-peer="m4">
+              <div class="room-cover cover-mint"><span aria-hidden="true">☕</span></div>
+              <div class="room-body">
+                <div class="room-title-row">
+                  <h3>Global Coffee Chat</h3>
+                  <span class="flag" title="法国">🇫🇷</span>
+                </div>
+                <div class="room-tags"><span>聊天</span><span>法语</span></div>
+                <div class="room-meta">
+                  <span class="room-number">#10003</span>
+                  <span class="room-host"><i>C</i> Camille</span>
+                  <span class="room-online"><i class="online-dot"></i><b>41</b><span> 人在线</span></span>
+                </div>
+                <button class="join-button" type="button">加入</button>
+              </div>
+            </article>
+
+            <article class="lobby-card room-card" data-room-category="直播" data-room-id="room4" data-room-number="10004" data-room-peer="m8">
+              <div class="room-cover cover-coral"><span aria-hidden="true">📺</span><b class="room-live">LIVE</b></div>
+              <div class="room-body">
+                <div class="room-title-row">
+                  <h3>Anime Watch Party</h3>
+                  <span class="flag" title="日本">🇯🇵</span>
+                </div>
+                <div class="room-tags"><span>直播</span><span>日语</span></div>
+                <div class="room-meta">
+                  <span class="room-number">#10004</span>
+                  <span class="room-host"><i>A</i> Aoi</span>
+                  <span class="room-online"><i class="online-dot"></i><b>63</b><span> 人在线</span></span>
+                </div>
+                <button class="join-button" type="button">加入</button>
+              </div>
+            </article>
+
+            <article class="lobby-card room-card" data-room-category="游戏" data-room-id="room5" data-room-number="10005" data-room-peer="m5">
+              <div class="room-cover cover-indigo"><span aria-hidden="true">♟️</span></div>
+              <div class="room-body">
+                <div class="room-title-row">
+                  <h3>Strategy Arena</h3>
+                  <span class="flag" title="德国">🇩🇪</span>
+                </div>
+                <div class="room-tags"><span>游戏</span><span>德语</span></div>
+                <div class="room-meta">
+                  <span class="room-number">#10005</span>
+                  <span class="room-host"><i>F</i> Felix</span>
+                  <span class="room-online"><i class="online-dot"></i><b>9</b><span> 人在线</span></span>
+                </div>
+                <button class="join-button" type="button">加入</button>
+              </div>
+            </article>
+
+            <article class="lobby-card room-card" data-room-category="唱歌" data-room-id="room6" data-room-number="10006" data-room-peer="m6">
+              <div class="room-cover cover-sky"><span aria-hidden="true">🎧</span></div>
+              <div class="room-body">
+                <div class="room-title-row">
+                  <h3>Acoustic Lounge</h3>
+                  <span class="flag" title="巴西">🇧🇷</span>
+                </div>
+                <div class="room-tags"><span>唱歌</span><span>葡萄牙语</span></div>
+                <div class="room-meta">
+                  <span class="room-number">#10006</span>
+                  <span class="room-host"><i>B</i> Bia</span>
+                  <span class="room-online"><i class="online-dot"></i><b>22</b><span> 人在线</span></span>
+                </div>
+                <button class="join-button" type="button">加入</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="lobbyPartners" class="lobby-panel" role="tabpanel" aria-labelledby="lobbyTabPartners" hidden>
+          <div class="lobby-panel-head">
+            <div>
+              <h2>推荐搭子</h2>
+              <p>从共同爱好开始认识</p>
+            </div>
+            <div class="lobby-filters" role="group" aria-label="搭子筛选">
+              <button class="filter-chip active" type="button" data-partner-filter="全部">全部</button>
+              <button class="filter-chip" type="button" data-partner-filter="在线">在线</button>
+              <button class="filter-chip" type="button" data-partner-filter="游戏">游戏</button>
+              <button class="filter-chip" type="button" data-partner-filter="音乐">音乐</button>
+              <button class="filter-chip" type="button" data-partner-filter="旅行">旅行</button>
+            </div>
+          </div>
+
+          <div class="partner-grid">
+            <article class="lobby-card partner-card" data-partner-category="游戏" data-online="true" data-friend-id="m1">
+              <div class="partner-avatar avatar-violet"><span>Y</span><i class="online-dot"></i></div>
+              <div class="partner-main">
+                <div class="partner-name-row"><h3>Yuki</h3><span class="flag" title="日本">🇯🇵</span></div>
+                <p class="partner-age"><span>25</span><span> 岁</span><span class="dot">·</span><span>日本</span></p>
+                <div class="partner-tags"><span>游戏</span><span>动漫</span><span>日语</span></div>
+              </div>
+              <button class="social-button card-friend-button" data-open-friend="m1" type="button">+ 好友</button>
+              <button class="invite-button" type="button">发起邀约</button>
+            </article>
+
+            <article class="lobby-card partner-card" data-partner-category="音乐" data-online="true" data-friend-id="m2">
+              <div class="partner-avatar avatar-sky"><span>M</span><i class="online-dot"></i></div>
+              <div class="partner-main">
+                <div class="partner-name-row"><h3>Mia</h3><span class="flag" title="韩国">🇰🇷</span></div>
+                <p class="partner-age"><span>24</span><span> 岁</span><span class="dot">·</span><span>韩国</span></p>
+                <div class="partner-tags"><span>音乐</span><span>唱歌</span><span>韩语</span></div>
+              </div>
+              <button class="social-button card-friend-button" data-open-friend="m2" type="button">+ 好友</button>
+              <button class="invite-button" type="button">发起邀约</button>
+            </article>
+
+            <article class="lobby-card partner-card" data-partner-category="旅行" data-online="false" data-friend-id="m7">
+              <div class="partner-avatar avatar-coral"><span>K</span></div>
+              <div class="partner-main">
+                <div class="partner-name-row"><h3>Kai</h3><span class="flag" title="澳大利亚">🇦🇺</span></div>
+                <p class="partner-age"><span>28</span><span> 岁</span><span class="dot">·</span><span>澳大利亚</span></p>
+                <div class="partner-tags"><span>旅行</span><span>摄影</span><span>英语</span></div>
+              </div>
+              <button class="social-button card-friend-button" data-open-friend="m7" type="button">+ 好友</button>
+              <button class="invite-button" type="button">发起邀约</button>
+            </article>
+
+            <article class="lobby-card partner-card" data-partner-category="游戏" data-online="true" data-friend-id="m9">
+              <div class="partner-avatar avatar-indigo"><span>R</span><i class="online-dot"></i></div>
+              <div class="partner-main">
+                <div class="partner-name-row"><h3>Ravi</h3><span class="flag" title="印度">🇮🇳</span></div>
+                <p class="partner-age"><span>27</span><span> 岁</span><span class="dot">·</span><span>印度</span></p>
+                <div class="partner-tags"><span>游戏</span><span>运动</span><span>英语</span></div>
+              </div>
+              <button class="social-button card-friend-button" data-open-friend="m9" type="button">+ 好友</button>
+              <button class="invite-button" type="button">发起邀约</button>
+            </article>
+
+            <article class="lobby-card partner-card" data-partner-category="音乐" data-online="false" data-friend-id="m10">
+              <div class="partner-avatar avatar-mint"><span>E</span></div>
+              <div class="partner-main">
+                <div class="partner-name-row"><h3>Elena</h3><span class="flag" title="西班牙">🇪🇸</span></div>
+                <p class="partner-age"><span>23</span><span> 岁</span><span class="dot">·</span><span>西班牙</span></p>
+                <div class="partner-tags"><span>音乐</span><span>聊天</span><span>西班牙语</span></div>
+              </div>
+              <button class="social-button card-friend-button" data-open-friend="m10" type="button">+ 好友</button>
+              <button class="invite-button" type="button">发起邀约</button>
+            </article>
+
+            <article class="lobby-card partner-card" data-partner-category="旅行" data-online="true" data-friend-id="m8">
+              <div class="partner-avatar avatar-blue"><span>N</span><i class="online-dot"></i></div>
+              <div class="partner-main">
+                <div class="partner-name-row"><h3>Nora</h3><span class="flag" title="挪威">🇳🇴</span></div>
+                <p class="partner-age"><span>26</span><span> 岁</span><span class="dot">·</span><span>挪威</span></p>
+                <div class="partner-tags"><span>旅行</span><span>影视</span><span>英语</span></div>
+              </div>
+              <button class="social-button card-friend-button" data-open-friend="m8" type="button">+ 好友</button>
+              <button class="invite-button" type="button">发起邀约</button>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="voiceRoomPage" class="page voice-room-page hidden" aria-label="语音房间">
+      <header class="voice-topbar">
+        <button id="voiceExit" class="voice-exit" type="button">
+          <span aria-hidden="true">←</span>
+          <span>退出房间</span>
+        </button>
+        <div class="voice-peer">
+          <button id="voiceAvatarButton" class="voice-avatar-button" type="button" aria-label="点击头像添加好友">
+            <img id="voicePeerAvatar" src="assets/avatars/avatar-1.svg" alt="对方头像">
+            <span class="avatar-plus" aria-hidden="true">+</span>
+          </button>
+          <div>
+            <h2 id="voicePeerName">Yuki</h2>
+            <p id="voicePeerMeta"><span class="flag">🇯🇵</span><span>日本 · 25 岁</span></p>
+          </div>
+        </div>
+        <div class="voice-status" id="voiceStatus">
+          <i></i>
+          <span>通话中</span>
+        </div>
+      </header>
+
+      <div class="voice-shell">
+        <div class="voice-interpreter">
+          <div class="voice-stage-avatar">
+            <img id="voiceStageAvatar" src="assets/avatars/avatar-1.svg" alt="对方头像">
+            <span class="voice-speaking-ring" aria-hidden="true"></span>
+          </div>
+          <h2 id="voiceStageName">Yuki</h2>
+          <p id="voiceStageMeta">日本 · 25 岁</p>
+          <div class="voice-wave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="interpreter-panel">
+            <div class="interpreter-row original">
+              <span class="interpreter-label">原文</span>
+              <p id="voiceOriginalText">等待对方说话…</p>
+            </div>
+            <div class="interpreter-arrow" aria-hidden="true">↓</div>
+            <div class="interpreter-row translated">
+              <span class="interpreter-label">
+                <span class="agent-tag" tabindex="0" data-tooltip="自动同声翻译，文化润色适配">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                  Agent
+                </span>
+              </span>
+              <p id="voiceTranslatedText">译文将显示在这里</p>
+            </div>
+            <div class="interpreter-actions">
+              <button id="replayPeerButton" class="replay-button" type="button">重听</button>
+              <button id="simulatePeerLeave" class="leave-simulate" type="button">模拟对方离开</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-conversation">
+          <header class="voice-conversation-head">
+            <div>
+              <h3>聊天消息</h3>
+              <p>通过文字继续交流</p>
+            </div>
+          </header>
+
+          <div id="voiceMessages" class="voice-messages" aria-live="polite"></div>
+
+          <div class="voice-composer">
+            <button id="voiceComposerVoiceButton" class="chat-voice-button" type="button" aria-label="按住说话">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="9" y="3.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <input id="voiceTextInput" type="text" maxlength="160" placeholder="输入文字消息" aria-label="输入文字消息">
+            <button id="voiceSendButton" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m4 12 16-8-4.5 16-3-5.5L4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="m12.5 14.5 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>发送</span>
+            </button>
+            <p id="riskAlert" class="risk-alert" role="alert" aria-live="assertive"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-controlbar">
+        <button id="micButton" class="voice-control muted" type="button" aria-label="麦克风" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="3.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>麦克风</span>
+        </button>
+        <button id="speakerButton" class="voice-control active" type="button" aria-label="扬声器" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 9.5h3l5-3.5v12l-5-3.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M15 9a4 4 0 0 1 0 6M17.5 7a7.5 7.5 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>扬声器</span>
+        </button>
+        <button id="hangupButton" class="voice-control hangup" type="button" aria-label="挂断">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 3.8 5.7 6.3a1.8 1.8 0 0 0 0 1.8l1.5 2.3a1.8 1.8 0 0 0 2 .6l2.8-.9v-.2l4 .8h.3l2.9.9a1.8 1.8 0 0 0 2-.6l1.5-2.3a1.8 1.8 0 0 0 0-1.8L21.3 3.8a1.8 1.8 0 0 0-2.5-.3L17.5 5a10.3 10.3 0 0 0-11 0l-1.3-1.5a1.8 1.8 0 0 0-2.5.3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>挂断</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="sessionResultPage" class="page session-result-page hidden" aria-labelledby="sessionResultTitle">
+      <div class="session-result-card">
+        <div class="session-result-icon" aria-hidden="true">👋</div>
+        <p class="eyebrow">SESSION ENDED</p>
+        <h1 id="sessionResultTitle">本局已结束</h1>
+        <p class="session-result-subtitle">对手已离开房间，本次交流已生成结果</p>
+        <div id="sessionResultSummary" class="session-result-summary"></div>
+        <button id="backToLobbyFromResult" class="primary-button" type="button">返回大厅</button>
+      </div>
+    </section>
+
+    <section id="friendsPage" class="page social-page hidden" aria-labelledby="friendsTitle">
+      <header class="social-header">
+        <button id="friendsBack" class="social-back" type="button"><span aria-hidden="true">←</span><span>返回大厅</span></button>
+        <span class="social-brand">ChatLink</span>
+      </header>
+      <div class="social-shell">
+        <header class="social-hero">
+          <p class="eyebrow">FRIENDS</p>
+          <h1 id="friendsTitle">好友</h1>
+          <p>管理好友、好友申请与黑名单</p>
+        </header>
+        <nav class="social-tabs" role="tablist">
+          <button class="social-tab active" type="button" data-friend-tab="list">好友列表</button>
+          <button class="social-tab" type="button" data-friend-tab="requests">好友申请</button>
+          <button class="social-tab" type="button" data-friend-tab="block">黑名单</button>
+        </nav>
+
+        <section id="friendListPanel" class="social-panel">
+          <div class="friend-search-row">
+            <input id="friendSearchInput" type="search" placeholder="通过名字或ID添加好友" aria-label="通过名字或ID添加好友">
+          </div>
+          <div id="friendSearchResults" class="social-list"></div>
+          <h2>好友列表</h2>
+          <div id="friendList" class="social-list"></div>
+        </section>
+        <section id="friendRequestsPanel" class="social-panel" hidden>
+          <h2>收到的申请</h2>
+          <div id="incomingRequests" class="social-list"></div>
+          <h2>我发出的申请</h2>
+          <div id="sentRequests" class="social-list"></div>
+        </section>
+        <section id="friendBlockPanel" class="social-panel" hidden>
+          <div id="blockedList" class="social-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="clanPage" class="page social-page hidden" aria-labelledby="clanTitle">
+      <header class="social-header">
+        <button id="clanBack" class="social-back" type="button"><span aria-hidden="true">←</span><span>返回大厅</span></button>
+        <span class="social-brand">ChatLink</span>
+      </header>
+      <div class="social-shell">
+        <header class="social-hero">
+          <p class="eyebrow">CLAN</p>
+          <h1 id="clanTitle">战队</h1>
+          <p>加入战队，和朋友一起开黑、唱歌、聊天</p>
+        </header>
+        <nav class="social-tabs" role="tablist">
+          <button class="social-tab active" type="button" data-clan-tab="my">我的战队</button>
+          <button class="social-tab" type="button" data-clan-tab="list">战队列表</button>
+          <button class="social-tab" type="button" data-clan-tab="create">创建战队</button>
+        </nav>
+
+        <section id="myClanPanel" class="social-panel">
+          <div id="myClanContent" class="clan-content"></div>
+        </section>
+        <section id="clanListPanel" class="social-panel" hidden>
+          <div id="clanList" class="clan-grid"></div>
+        </section>
+        <section id="clanCreatePanel" class="social-panel" hidden>
+          <form id="clanCreateForm" class="clan-form" novalidate>
+            <label><span>战队名称</span><input id="clanName" type="text" maxlength="16" placeholder="输入战队名称"></label>
+            <label><span>战队简介</span><textarea id="clanIntro" maxlength="80" rows="3" placeholder="一句话介绍你的战队"></textarea></label>
+            <div class="clan-avatar-picker" id="clanAvatarPicker"></div>
+            <fieldset class="clan-tags"><legend>战队标签</legend><div id="clanTagOptions" class="checkbox-chips"></div></fieldset>
+            <label><span>最大人数上限</span>
+              <div class="select-wrap"><select id="clanMaxSize"></select><span class="select-chevron" aria-hidden="true"></span></div>
+            </label>
+            <fieldset class="clan-join-mode"><legend>加入方式</legend>
+              <label class="choice-pill"><input type="radio" name="clanJoinMode" value="direct" checked><span>直接加入</span></label>
+              <label class="choice-pill"><input type="radio" name="clanJoinMode" value="approval"><span>需要审批</span></label>
+            </fieldset>
+            <button class="primary-button" type="submit">创建战队</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section id="clanChatPage" class="page clan-chat-page hidden" aria-label="战队聊天房">
+      <header class="social-header">
+        <button id="clanChatBack" class="social-back" type="button"><span aria-hidden="true">←</span><span>返回战队</span></button>
+        <div class="clan-chat-title"><h1 id="clanChatTitle">战队聊天房</h1><p id="clanChatSubtitle">公共聊天房</p></div>
+        <span class="social-brand">ChatLink</span>
+      </header>
+      <div class="clan-chat-shell">
+        <div class="clan-chat-tools">
+          <input id="clanChatSearch" type="search" placeholder="搜索聊天记录" aria-label="搜索聊天记录">
+        </div>
+        <div id="clanChatMessages" class="clan-chat-messages" aria-live="polite"></div>
+        <div class="clan-chat-composer">
+          <p id="clanRiskAlert" class="risk-alert" role="alert" aria-live="assertive"></p>
+          <div class="clan-chat-row">
+            <button id="clanChatVoiceButton" class="chat-voice-button" type="button" aria-label="按住说话">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="9" y="3.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <input id="clanChatInput" type="text" maxlength="160" placeholder="输入聊天消息" aria-label="输入聊天消息">
+            <button id="clanChatSend" type="button">发送</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="momentsPage" class="page social-page hidden" aria-labelledby="momentsTitle">
+      <header class="social-header">
+        <button id="momentsBack" class="social-back" type="button"><span aria-hidden="true">←</span><span>返回大厅</span></button>
+        <span class="social-brand">ChatLink</span>
+      </header>
+      <div class="social-shell">
+        <header class="social-hero moments-hero">
+          <div>
+            <p class="eyebrow">MOMENTS</p>
+            <h1 id="momentsTitle">好友动态</h1>
+            <p>看看朋友们正在分享什么</p>
+          </div>
+          <button id="publishMomentTop" class="primary-button" type="button">发布动态</button>
+        </header>
+        <nav class="social-tabs" role="tablist">
+          <button class="social-tab active" type="button" data-moments-tab="friends">好友动态</button>
+          <button class="social-tab" type="button" data-moments-tab="mine">我的动态</button>
+        </nav>
+        <section class="social-panel"><div id="momentsFeed" class="moments-feed"></div></section>
+      </div>
+    </section>
+
+    <section id="messagesPage" class="page social-page hidden" aria-labelledby="messagesTitle">
+      <header class="social-header">
+        <button id="messagesBack" class="social-back" type="button"><span aria-hidden="true">←</span><span>返回大厅</span></button>
+        <span class="social-brand">ChatLink</span>
+      </header>
+      <div class="social-shell">
+        <header class="social-hero">
+          <p class="eyebrow">MESSAGES</p>
+          <h1 id="messagesTitle">消息</h1>
+          <p>好友消息与系统通知</p>
+        </header>
+        <nav class="social-tabs" role="tablist">
+          <button class="social-tab active" type="button" data-messages-tab="friends">好友消息</button>
+          <button class="social-tab" type="button" data-messages-tab="system">系统通知</button>
+        </nav>
+        <section id="friendMessagesPanel" class="social-panel"><div id="friendMessageList" class="social-list"></div></section>
+        <section id="systemMessagesPanel" class="social-panel" hidden><div id="systemMessageList" class="social-list"></div><button id="markAllRead" class="social-button" type="button">全部已读</button></section>
+      </div>
+    </section>
+
+    <section id="friendDetailPage" class="page social-page hidden" aria-labelledby="friendDetailTitle">
+      <header class="social-header">
+        <button id="friendDetailBack" class="social-back" type="button"><span aria-hidden="true">←</span><span>返回好友</span></button>
+        <span class="social-brand">ChatLink</span>
+      </header>
+      <div class="social-shell">
+        <div class="friend-detail-card">
+          <img id="friendDetailAvatar" src="assets/avatars/avatar-1.svg" alt="好友头像">
+          <div class="friend-detail-main">
+            <h1 id="friendDetailTitle">好友资料</h1>
+            <p id="friendDetailMeta"></p>
+            <div class="social-actions">
+              <button id="friendDetailChat" class="social-button" type="button">发起聊天</button>
+            </div>
+          </div>
+        </div>
+        <section class="social-panel"><h2>好友动态</h2><div id="friendDetailMoments" class="moments-feed"></div></section>
+      </div>
+    </section>
+
+    <section id="chatPage" class="page clan-chat-page hidden" aria-label="好友聊天">
+      <header class="social-header">
+        <button id="chatBack" class="social-back" type="button"><span aria-hidden="true">←</span><span>返回消息</span></button>
+        <div class="clan-chat-title"><h1 id="chatTitle">好友聊天</h1><p id="chatSubtitle">与好友私聊</p></div>
+        <span class="social-brand">ChatLink</span>
+      </header>
+      <div class="clan-chat-shell">
+        <div id="chatMessages" class="clan-chat-messages" aria-live="polite"></div>
+        <div class="clan-chat-composer">
+          <div class="clan-chat-row">
+            <button id="chatVoiceButton" class="chat-voice-button" type="button" aria-label="按住说话">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="9" y="3.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <input id="chatInput" type="text" maxlength="200" placeholder="输入消息" aria-label="输入消息">
+            <button id="chatSend" type="button">发送</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settingsPage" class="page social-page hidden" aria-labelledby="settingsTitle">
+      <header class="social-header">
+        <button id="settingsBack" class="social-back" type="button"><span aria-hidden="true">←</span><span>返回大厅</span></button>
+        <span class="social-brand">ChatLink</span>
+      </header>
+      <div class="social-shell">
+        <header class="social-hero">
+          <p class="eyebrow">SETTINGS</p>
+          <h1 id="settingsTitle">设置</h1>
+          <p>语言、外观与通知偏好</p>
+        </header>
+        <section class="social-panel settings-panel">
+          <label><span>界面语言</span>
+            <div class="select-wrap"><select id="settingsLanguage"></select><span class="select-chevron" aria-hidden="true"></span></div>
+          </label>
+          <label><span>外观</span>
+            <div class="select-wrap"><select id="settingsTheme">
+              <option value="light">浅色</option>
+              <option value="dark">深色</option>
+            </select><span class="select-chevron" aria-hidden="true"></span></div>
+          </label>
+          <div class="settings-toggles">
+            <label><span>消息提醒</span><input id="notifyMessages" type="checkbox" checked></label>
+            <label><span>系统通知</span><input id="notifySystem" type="checkbox" checked></label>
+            <label><span>声音提醒</span><input id="notifySound" type="checkbox" checked></label>
+            <label><span>同传语音</span><input id="simultaneousAudio" type="checkbox" checked></label>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <aside id="friendSidePanel" class="friend-side-panel" hidden>
+      <button id="friendSideClose" class="modal-close" type="button" aria-label="关闭好友资料">×</button>
+      <div class="friend-side-head">
+        <img id="friendSideAvatar" src="assets/avatars/avatar-1.svg" alt="好友头像">
+        <div>
+          <h1 id="friendSideTitle">好友资料</h1>
+          <p id="friendSideMeta"></p>
+        </div>
+      </div>
+      <button id="friendSideChat" class="social-button" type="button">发起聊天</button>
+      <h2>好友动态</h2>
+      <div id="friendSideMoments" class="moments-feed"></div>
+    </aside>
+  </main>
+
+  <div id="locationModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card location-modal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle" aria-describedby="locationModalDescription">
+      <button id="locationClose" class="modal-close" type="button" aria-label="关闭定位弹窗">×</button>
+      <div class="modal-icon location-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <p class="card-kicker">LOCATION ACCESS</p>
+      <h2 id="locationModalTitle">是否允许获取位置？</h2>
+      <p id="locationModalDescription">开启后，将使用模拟 GPS 自动填写所在地区，让你更快完成资料。</p>
+      <div class="modal-actions">
+        <button id="denyLocation" class="modal-button secondary" type="button">暂不允许</button>
+        <button id="allowLocation" class="modal-button primary" type="button">允许定位</button>
+      </div>
+      <p class="modal-footnote">演示模式 · 不会读取或保存真实位置</p>
+    </div>
+  </div>
+
+  <div id="successModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card success-modal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle" aria-describedby="successModalDescription">
+      <div class="success-ring" aria-hidden="true"><span>✓</span></div>
+      <p class="card-kicker">PROFILE COMPLETE</p>
+      <h2 id="successModalTitle">信息提交成功</h2>
+      <p id="successModalDescription">正在为你打开 ChatLink 大厅</p>
+      <div class="redirect-progress"><span></span></div>
+      <p class="redirect-hint">2 秒后自动跳转</p>
+    </div>
+  </div>
+
+  <div id="policyModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+      <button id="policyClose" class="modal-close" type="button" aria-label="关闭协议弹窗">×</button>
+      <p class="card-kicker">CHATLINK DEMO</p>
+      <h2 id="policyModalTitle">用户协议</h2>
+      <p>本页面为纯前端交互演示，不提供真实账号服务，也不会收集、存储或传输你填写的信息。关闭页面后，演示数据将不会保留。</p>
+      <button id="policyConfirm" class="modal-button primary policy-confirm" type="button">我知道了</button>
+    </div>
+  </div>
+
+  <div id="preferenceModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card preference-modal" role="dialog" aria-modal="true" aria-labelledby="preferenceModalTitle">
+      <button id="preferenceClose" class="modal-close" type="button" aria-label="关闭匹配偏好弹窗">×</button>
+      <p class="card-kicker">MATCH PREFERENCES</p>
+      <h2 id="preferenceModalTitle">调整匹配偏好</h2>
+      <p class="preference-description">设置你希望匹配的年龄、性别与娱乐方式</p>
+
+      <form id="preferenceForm" class="preference-form" novalidate>
+        <div class="field" data-field="preferenceAge">
+          <label id="preferenceAgeLabel">希望匹配年龄段 <span class="required">*</span></label>
+          <div class="age-range" role="group" aria-labelledby="preferenceAgeLabel">
+            <div class="select-wrap">
+              <select id="preferenceAgeMin" name="preferenceAgeMin" aria-label="最小年龄">
+                <option value="">最低年龄</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true"></span>
+            </div>
+            <span class="range-separator">至</span>
+            <div class="select-wrap">
+              <select id="preferenceAgeMax" name="preferenceAgeMax" aria-label="最大年龄">
+                <option value="">最高年龄</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field" data-field="preferenceGender">
+          <label id="preferenceGenderLabel">希望匹配性别 <span class="required">*</span></label>
+          <div class="choice-row" role="radiogroup" aria-labelledby="preferenceGenderLabel">
+            <label class="choice-pill">
+              <input type="radio" name="preferenceGender" value="男">
+              <span>男</span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="preferenceGender" value="女">
+              <span>女</span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="preferenceGender" value="不限">
+              <span>不限</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" data-field="preferenceActivity">
+          <label for="preferenceActivity">希望匹配娱乐活动 <span class="required">*</span></label>
+          <div class="select-wrap">
+            <select id="preferenceActivity" name="preferenceActivity">
+              <option value="">请选择娱乐活动</option>
+              <option value="闲聊">闲聊</option>
+              <option value="组队游戏">组队游戏</option>
+              <option value="唱歌">唱歌</option>
+              <option value="视频互动">视频互动</option>
+              <option value="一起看直播">一起看直播</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="preferenceCancel" class="modal-button secondary" type="button">取消</button>
+          <button id="preferenceSave" class="modal-button primary" type="submit">保存偏好</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="phoneModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card phone-modal" role="dialog" aria-modal="true" aria-labelledby="phoneModalTitle">
+      <button id="phoneClose" class="modal-close" type="button" aria-label="关闭手机号登录弹窗">×</button>
+      <div class="modal-icon phone-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="6.8" y="2.5" width="10.4" height="19" rx="2.6" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M10 5.5h4M10.8 18.5h2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="card-kicker">PHONE SIGN IN</p>
+      <h2 id="phoneModalTitle">手机号登录</h2>
+      <p class="phone-description">输入手机号，老用户将直接进入大厅</p>
+      <form id="phoneLoginForm" novalidate>
+        <label class="phone-field">
+          <span>手机号</span>
+          <input id="phoneInput" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" aria-label="手机号" autocomplete="tel">
+        </label>
+        <p id="phoneError" class="field-error" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button id="phoneCancel" class="modal-button secondary" type="button">取消</button>
+          <button class="modal-button primary" type="submit">继续</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="matchResultModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card match-result-modal" role="dialog" aria-modal="true" aria-labelledby="matchResultTitle">
+      <div id="matchResultIcon" class="match-result-icon success" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="m6 12 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="card-kicker">QUICK MATCH</p>
+      <h2 id="matchResultTitle">匹配成功</h2>
+      <p id="matchResultDescription">已为你创建语音房间，即将进入</p>
+      <div id="matchResultUser" class="match-result-user"></div>
+      <div id="matchResultActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="peerLeaveModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card peer-leave-modal" role="dialog" aria-modal="true" aria-labelledby="peerLeaveTitle">
+      <div class="match-result-icon failed" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 12h12M4 12h0M20 12h0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="card-kicker">SESSION ENDED</p>
+      <h2 id="peerLeaveTitle">对手已离开房间</h2>
+      <p>本局已结束，正在生成通话结果</p>
+      <button id="viewSessionResult" class="modal-button primary" type="button">查看结果</button>
+    </div>
+  </div>
+
+  <div id="friendAddModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card friend-modal" role="dialog" aria-modal="true" aria-labelledby="friendAddTitle">
+      <button id="friendAddClose" class="modal-close" type="button" aria-label="关闭添加好友">×</button>
+      <h2 id="friendAddTitle">添加好友</h2>
+      <div id="friendAddTarget" class="friend-target"></div>
+      <label class="phone-field"><span>验证留言</span><textarea id="friendMessage" rows="3" maxlength="60" placeholder="写一句验证留言"></textarea></label>
+      <div class="modal-actions">
+        <button id="friendAddCancel" class="modal-button secondary" type="button">取消</button>
+        <button id="friendAddSend" class="modal-button primary" type="button">发送申请</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="friendInviteModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card friend-modal" role="dialog" aria-modal="true" aria-labelledby="friendInviteTitle">
+      <button id="friendInviteClose" class="modal-close" type="button" aria-label="关闭好友邀请">×</button>
+      <h2 id="friendInviteTitle">邀请好友加入房间</h2>
+      <div id="inviteFriendList" class="social-list compact"></div>
+    </div>
+  </div>
+
+  <div id="clanInviteModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card friend-modal" role="dialog" aria-modal="true" aria-labelledby="clanInviteTitle">
+      <button id="clanInviteClose" class="modal-close" type="button" aria-label="关闭战队邀请">×</button>
+      <h2 id="clanInviteTitle">发起战队语音房</h2>
+      <div id="clanInviteList" class="social-list compact"></div>
+      <button id="clanInviteStart" class="modal-button primary" type="button">发送邀请并进入房间</button>
+    </div>
+  </div>
+
+  <div id="clanFriendInviteModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card friend-modal" role="dialog" aria-modal="true" aria-labelledby="clanFriendInviteTitle">
+      <button id="clanFriendInviteClose" class="modal-close" type="button" aria-label="关闭邀请好友入队">×</button>
+      <h2 id="clanFriendInviteTitle">邀请好友加入战队</h2>
+      <div id="clanFriendInviteList" class="social-list compact"></div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">确认操作</h2>
+      <p id="confirmDescription">是否继续？</p>
+      <div class="modal-actions">
+        <button id="confirmCancel" class="modal-button secondary" type="button">取消</button>
+        <button id="confirmOk" class="modal-button primary" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="publishMomentModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card moment-modal" role="dialog" aria-modal="true" aria-labelledby="publishMomentTitle">
+      <button id="publishMomentClose" class="modal-close" type="button" aria-label="关闭发布动态">×</button>
+      <h2 id="publishMomentTitle">发布动态</h2>
+      <form id="publishMomentForm" novalidate>
+        <textarea id="momentText" rows="4" maxlength="500" placeholder="分享此刻的想法…"></textarea>
+        <div id="momentMediaPreview" class="moment-media-preview"></div>
+        <div class="moment-upload-row">
+          <label class="social-button" for="momentImageInput">添加图片</label>
+          <input id="momentImageInput" type="file" accept="image/*" multiple hidden>
+          <label class="social-button" for="momentVideoInput">添加视频</label>
+          <input id="momentVideoInput" type="file" accept="video/*" hidden>
+        </div>
+        <label class="phone-field"><span>可见范围</span>
+          <div class="select-wrap"><select id="momentVisibility">
+            <option value="public">公开</option>
+            <option value="friends">仅好友可见</option>
+            <option value="exclude">不给指定人看</option>
+            <option value="private">仅自己可见</option>
+          </select><span class="select-chevron" aria-hidden="true"></span></div>
+        </label>
+        <div id="momentExcludeWrap" class="moment-exclude-wrap" hidden>
+          <span>屏蔽对象</span>
+          <div id="momentExcludeList" class="checkbox-chips"></div>
+        </div>
+        <p id="momentPublishStatus" class="moment-publish-status" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button id="publishMomentCancel" class="modal-button secondary" type="button">取消</button>
+          <button class="modal-button primary" type="submit">发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="commentModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card comment-modal" role="dialog" aria-modal="true" aria-labelledby="commentModalTitle">
+      <button id="commentClose" class="modal-close" type="button" aria-label="关闭评论">×</button>
+      <h2 id="commentModalTitle">评论</h2>
+      <div id="commentList" class="comment-list"></div>
+      <div class="voice-composer">
+        <input id="commentInput" type="text" maxlength="160" placeholder="写评论…">
+        <button id="commentSend" type="button">发送</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="userInfoModal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-card user-info-modal" role="dialog" aria-modal="true" aria-labelledby="userInfoTitle">
+      <button id="userInfoClose" class="modal-close" type="button" aria-label="关闭用户信息">×</button>
+      <div id="userInfoContent" class="user-info-content"></div>
+      <button id="userInfoAdd" class="modal-button primary" type="button">添加好友</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+  <script src="social.js"></script>
+  <script src="moments.js"></script>
+  <script src="messages.js"></script>
+</body>
+</html>
