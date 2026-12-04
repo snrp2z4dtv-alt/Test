@@ -415,6 +415,39 @@ function trackEvent(event, properties = {}) {
   });
   if (events.length > eventsLimit) events.splice(0, events.length - eventsLimit);
   writeJson(eventsKey, events);
+  trackRemoteEvent(event);
+}
+
+// ---- 全站匿名计数（无账号、无后端）：只上报事件名，不含任何个人信息 ----
+// 计数服务：abacus（公共计数器，CORS 开放）。看板 analytics.html 读取同一批计数器做汇总。
+const remoteCounterEndpoint = "https://abacus.jasoncameron.dev";
+const remoteCounterNamespace = "chatlink-snrp2z4dtv";
+let remoteTrackQueue = [];
+let remoteTrackRunning = false;
+
+function flushRemoteQueue() {
+  if (remoteTrackRunning) return;
+  const next = remoteTrackQueue.shift();
+  if (!next) return;
+  remoteTrackRunning = true;
+  const url = `${remoteCounterEndpoint}/hit/${remoteCounterNamespace}/${encodeURIComponent(next)}`;
+  fetch(url, { mode: "cors", cache: "no-store" })
+    .catch(() => {})
+    .finally(() => {
+      remoteTrackRunning = false;
+      if (remoteTrackQueue.length) {
+        setTimeout(flushRemoteQueue, 300);
+      }
+    });
+}
+
+function trackRemoteEvent(event) {
+  const name = String(event ?? "").toLowerCase().replace(/[^a-z0-9_]/g, "");
+  if (!name) return;
+  // 控制并发，避免触发计数服务的限流（30 次/10 秒）
+  if (remoteTrackQueue.length > 12) remoteTrackQueue.shift();
+  remoteTrackQueue.push(name);
+  flushRemoteQueue();
 }
 
 function maskPhone(phone) {
