@@ -282,15 +282,28 @@ const peerLocalizedPhrases = {
 };
 
 // 子 Agent：合规风险预审。高风险拦截，低风险提醒，命中高风险写入人工复核队列
+// 覆盖：色情/暴力/歧视/宗教极端 + 广告引流/垃圾信息
 const riskReviewRules = {
   high: [
     { category: "violence", test: /杀|死|炸弹|恐怖|枪|暴力|kill you|terrorist|bomb|shoot/i },
     { category: "discrimination", test: /歧视|种族|黑鬼|支那|nazi|nigger|racist/i },
     { category: "religion", test: /宗教战争|圣战|亵渎|jihad|holy war/i },
+    {
+      category: "advertising",
+      test: /加微信|加\s*微\s*信|加vx|加v\b|vx号|微信号|私聊我|扫码|二维码|推广|带货|代购|刷单|返利|优惠券|兼职|日入|月入|招代理|代理加盟|加群|进群|引流|点击链接|https?:\/\/|www\.[a-z0-9-]+\.|\.com\b|招商|buy now|promo code|discount|telegram|whatsapp/i,
+    },
   ],
   low: [
     { category: "offensive", test: /蠢|胖|丑|闭嘴|讨厌|滚|stupid|ugly|shut up|go away/i },
+    { category: "spam", test: /(.)\1{5,}|！{3,}|？{4,}|(免费|福利|红包).{0,4}(领|抢|送)/ },
   ],
+};
+
+const riskMessages = {
+  advertising: "疑似广告或引流内容，已拦截",
+  spam: "疑似垃圾信息，请精简后再发送",
+  high: "内容不符合社区规范，请修改",
+  low: "该内容可能引起不适，请谨慎发送",
 };
 
 const translations = window.CHATLINK_TRANSLATIONS ?? {};
@@ -313,13 +326,18 @@ let voiceSessionStart = 0;
 let voiceSessionMessages = 0;
 let riskScanTimer = null;
 let refreshLobbyFilters = null;
+let refreshLobbyRecommendations = null;
 const languageKey = "chatlink-language";
 
 function showPage(name) {
   Object.entries(pages).forEach(([pageName, page]) => {
     page.classList.toggle("hidden", pageName !== name);
   });
-  if (name === "lobby") updateLobbyAvatar(getCurrentAccount());
+  if (name === "lobby") {
+    updateLobbyAvatar(getCurrentAccount());
+    refreshMatchPreferenceSummary();
+    refreshLobbyRecommendations?.();
+  }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -565,6 +583,8 @@ function persistRegistration() {
   accounts.push(account);
   saveAccounts(accounts);
   setCurrentAccount(account);
+  // 注册时填写的匹配条件直接成为匹配偏好，速配与推荐搭子都按它来
+  savePreferences(preferencesFromProfile(account));
   return account;
 }
 
@@ -611,6 +631,8 @@ function setLanguage(language) {
   localizeTree(document.documentElement);
   updateMultiSelectLabel();
   refreshLobbyFilters?.();
+  refreshMatchPreferenceSummary();
+  refreshLobbyRecommendations?.();
 
   const contactType = document.getElementById("contactType").value;
   const contact = contactConfig[contactType];
@@ -937,21 +959,95 @@ function setupMatchPreferences() {
       min,
       max,
       gender: preferenceForm.querySelector('input[name="preferenceGender"]:checked')?.value ?? "不限",
-      activity: document.getElementById("preferenceActivity").value,
+      activity: document.getElementById("preferenceActivity").value || "不限",
+      nationalities: [...preferenceForm.querySelectorAll('input[name="preferenceNationalities"]:checked')].map((input) => input.value),
     };
-    localStorage.setItem(matchPreferencesKey, JSON.stringify(preferences));
+    savePreferences(preferences);
     closePreferenceModal();
     showToast("匹配偏好已更新");
   });
 }
 
+const preferenceDefaults = { min: 18, max: 35, gender: "不限", activity: "不限", nationalities: [] };
+
+// 注册时选择的“欧洲国家/北美国家”等分组，需要展开成具体国家才能和用户资料比对
+const nationalityGroups = {
+  欧洲国家: ["英国", "法国", "德国", "意大利", "西班牙", "葡萄牙", "俄罗斯", "挪威"],
+  北美国家: ["美国", "加拿大", "墨西哥"],
+  其他国家: ["澳大利亚", "新西兰", "巴西", "南非", "阿联酋", "印度", "泰国", "马来西亚", "印度尼西亚", "新加坡"],
+};
+
+function expandNationalities(list) {
+  const expanded = new Set();
+  (list ?? []).forEach((value) => {
+    if (nationalityGroups[value]) nationalityGroups[value].forEach((item) => expanded.add(item));
+    else if (value) expanded.add(value);
+  });
+  return expanded;
+}
+
+function normalizePreferences(raw) {
+  const merged = { ...preferenceDefaults, ...(raw ?? {}) };
+  if (!Array.isArray(merged.nationalities)) merged.nationalities = [];
+  if (!merged.activity) merged.activity = "不限";
+  return merged;
+}
+
+// 娱乐方式 → 兴趣分组，用于“我选了唱歌就别推游戏”的一致性判断
+const entertainmentGroups = {
+  闲聊: "聊天",
+  聊天: "聊天",
+  组队游戏: "游戏",
+  游戏: "游戏",
+  唱歌: "唱歌",
+  视频互动: "影视",
+  一起看直播: "直播",
+};
+
+function entertainmentGroupOf(value) {
+  return entertainmentGroups[value] ?? null;
+}
+
+// 报名资料 → 匹配偏好：注册时填过的国家/年龄/性别/娱乐方式直接成为默认偏好
+function preferencesFromProfile(profile) {
+  const [min, max] = String(profile?.matchAge ?? "").split("-").map((value) => Number(value));
+  return normalizePreferences({
+    min: Number.isFinite(min) && min ? min : preferenceDefaults.min,
+    max: Number.isFinite(max) && max ? max : preferenceDefaults.max,
+    gender: profile?.matchGender || "不限",
+    activity: profile?.matchActivity || "不限",
+    nationalities: Array.isArray(profile?.matchNationalities) ? profile.matchNationalities : [],
+  });
+}
+
 function loadStoredPreferences() {
-  const defaults = { min: 18, max: 35, gender: "不限", activity: "闲聊" };
   try {
-    return { ...defaults, ...(JSON.parse(localStorage.getItem(matchPreferencesKey)) ?? {}) };
+    return normalizePreferences(JSON.parse(localStorage.getItem(matchPreferencesKey)) ?? {});
   } catch {
-    return defaults;
+    return { ...preferenceDefaults };
   }
+}
+
+function savePreferences(preferences) {
+  writeJson(matchPreferencesKey, normalizePreferences(preferences));
+  refreshMatchPreferenceSummary();
+  refreshLobbyRecommendations?.();
+}
+
+function refreshMatchPreferenceSummary() {
+  const pills = document.getElementById("matchPreferencePills");
+  if (!pills) return;
+  const preferences = loadStoredPreferences();
+  const countries = [...expandNationalities(preferences.nationalities)];
+  const rows = [
+    ["目标国家", countries.length ? countries.map((name) => translateSource(name)).join(" / ") : "不限"],
+    ["娱乐类型", preferences.activity],
+    ["年龄区间", `${preferences.min} - ${preferences.max}`],
+    ["目标性别", preferences.gender],
+  ];
+  pills.innerHTML = rows
+    .map(([label, value]) => `<span class="pref-pill"><b>${translateSource(label)}</b><i>${translateSource(value)}</i></span>`)
+    .join("");
 }
 
 function openPreferenceModal() {
@@ -961,7 +1057,11 @@ function openPreferenceModal() {
   document.getElementById("preferenceAgeMax").value = String(preferences.max);
   const gender = preferenceForm.querySelector(`input[name="preferenceGender"][value="${preferences.gender}"]`);
   if (gender) gender.checked = true;
-  document.getElementById("preferenceActivity").value = preferences.activity;
+  document.getElementById("preferenceActivity").value = preferences.activity === "不限" ? "" : preferences.activity;
+  const countries = expandNationalities(preferences.nationalities);
+  preferenceForm.querySelectorAll('input[name="preferenceNationalities"]').forEach((input) => {
+    input.checked = countries.has(input.value);
+  });
   setError("preferenceAge", "");
   preferenceModal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
@@ -971,6 +1071,134 @@ function openPreferenceModal() {
 function closePreferenceModal() {
   preferenceModal.classList.add("hidden");
   document.body.style.overflow = "";
+}
+
+// ---- 推荐搭子：按注册时选的兴趣/娱乐方式/国家/年龄/性别打分排序 ----
+const partnerInterestGroups = {
+  游戏: ["游戏", "组队游戏", "电竞", "手游", "主机"],
+  唱歌: ["唱歌", "音乐", "听歌", "K歌", "翻唱"],
+  聊天: ["聊天", "闲聊", "唠嗑"],
+  影视: ["影视", "动漫", "追剧", "电影"],
+  直播: ["直播", "看直播", "主播"],
+  运动: ["运动", "健身", "跑步", "篮球"],
+  旅行: ["旅行", "旅游", "摄影", "徒步"],
+};
+
+function interestGroupsOf(terms) {
+  const groups = new Set();
+  (terms ?? []).filter(Boolean).forEach((term) => {
+    Object.entries(partnerInterestGroups).forEach(([group, aliases]) => {
+      if (aliases.some((alias) => String(term).includes(alias))) groups.add(group);
+    });
+  });
+  return groups;
+}
+
+function buildRecommendationContext() {
+  const account = getCurrentAccount() ?? {};
+  const preferences = loadStoredPreferences();
+  const terms = [...(account.hobbies ?? []), account.entertainment, account.matchActivity, preferences.activity];
+  return {
+    interests: interestGroupsOf(terms),
+    activityGroup: entertainmentGroupOf(preferences.activity),
+    countries: expandNationalities(preferences.nationalities),
+    ageMin: preferences.min,
+    ageMax: preferences.max,
+    gender: preferences.gender,
+    languages: (account.languages ?? []).filter(Boolean),
+  };
+}
+
+function partnerCardInfo(card) {
+  if (card.dataset.partnerInfo) {
+    try {
+      return JSON.parse(card.dataset.partnerInfo);
+    } catch {
+      /* 解析失败则重新从 DOM 读取 */
+    }
+  }
+  const tags = [...card.querySelectorAll(".partner-tags span")].map((node) => node.textContent.trim());
+  const info = {
+    tags,
+    languages: tags.filter((tag) => /语$/.test(tag)),
+    interests: [...interestGroupsOf([...tags, card.dataset.partnerCategory ?? ""])],
+    age: Number(card.querySelector(".partner-age span")?.textContent) || 0,
+    country: card.querySelector(".flag")?.getAttribute("title") ?? "",
+    gender: card.dataset.partnerGender ?? "",
+    online: card.dataset.online === "true",
+  };
+  card.dataset.partnerInfo = JSON.stringify(info);
+  return info;
+}
+
+function renderPartnerBadge(card, percent, matchedInterests = [], matchedLanguages = []) {
+  let badge = card.querySelector(".match-badge");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "match-badge";
+    card.appendChild(badge);
+  }
+  badge.textContent = `${percent}%`;
+  const reasons = [...new Set([...matchedInterests, ...matchedLanguages].map((item) => translateSource(item)))];
+  badge.title = `${translateSource("匹配度")} ${percent}%${reasons.length ? ` · ${reasons.join(" / ")}` : ""}`;
+}
+
+function applyPartnerRecommendations() {
+  const grid = document.querySelector(".partner-grid");
+  if (!grid) return;
+  const context = buildRecommendationContext();
+  const scored = [...grid.querySelectorAll(".partner-card")].map((card) => {
+    const info = partnerCardInfo(card);
+    const groups = new Set(info.interests ?? []);
+    const matchedInterests = [...groups].filter((group) => context.interests.has(group));
+    const matchedLanguages = info.languages.filter((lang) => context.languages.includes(lang));
+    let score = matchedInterests.length * 3 + matchedLanguages.length * 2;
+    if (context.activityGroup && groups.has(context.activityGroup)) score += 4;
+    if (context.countries.size && context.countries.has(info.country)) score += 4;
+    if (info.age >= context.ageMin && info.age <= context.ageMax) score += 2;
+    if (context.gender !== "不限" && info.gender === context.gender) score += 3;
+    if (info.online) score += 1;
+    return { card, info, groups, score, matchedInterests, matchedLanguages };
+  });
+
+  const passes = (item, ignored) => {
+    if (!ignored.has("gender") && context.gender !== "不限" && item.info.gender && item.info.gender !== context.gender) return false;
+    if (!ignored.has("age") && (item.info.age < context.ageMin || item.info.age > context.ageMax)) return false;
+    if (!ignored.has("country") && context.countries.size && !context.countries.has(item.info.country)) return false;
+    if (!ignored.has("activity") && context.activityGroup && !item.groups.has(context.activityGroup)) return false;
+    return true;
+  };
+
+  // 严格按偏好筛；若一个都不剩，依次放宽国家、娱乐方式，避免出现空列表
+  let ignored = new Set();
+  let picked = scored.filter((item) => passes(item, ignored));
+  if (!picked.length) {
+    ignored = new Set(["country"]);
+    picked = scored.filter((item) => passes(item, ignored));
+  }
+  if (!picked.length) {
+    ignored = new Set(["country", "activity"]);
+    picked = scored.filter((item) => passes(item, ignored));
+  }
+  if (!picked.length) {
+    ignored = new Set(["country", "activity", "age"]);
+    picked = scored.filter((item) => passes(item, ignored));
+  }
+
+  picked.sort((a, b) => b.score - a.score).forEach((item) => {
+    item.card.dataset.recommended = "true";
+    item.card.hidden = false;
+    const percent = Math.max(35, Math.min(99, Math.round((item.score / 27) * 100)));
+    renderPartnerBadge(item.card, percent, item.matchedInterests, item.matchedLanguages);
+    grid.appendChild(item.card);
+  });
+
+  scored.filter((item) => !picked.includes(item)).forEach((item) => {
+    item.card.dataset.recommended = "false";
+    item.card.hidden = true;
+    item.card.querySelector(".match-badge")?.remove();
+    grid.appendChild(item.card);
+  });
 }
 
 function setupLobby() {
@@ -1216,18 +1444,27 @@ function setupLobby() {
     });
 
     partnerCards.forEach((card) => {
+      const recommended = card.dataset.recommended !== "false";
+      // 用户主动点具体分类时按分类展示，不再受推荐过滤限制
+      const forcedCategory = partnerFilter !== "全部" && partnerFilter !== "在线";
       const matchesFilter = partnerFilter === "全部" ||
         (partnerFilter === "在线" && card.dataset.online === "true") ||
         card.dataset.partnerCategory === partnerFilter;
       const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
-      card.hidden = !(matchesFilter && matchesQuery);
+      const allowed = forcedCategory || recommended;
+      card.hidden = !(allowed && matchesFilter && matchesQuery);
     });
 
     updateLobbyEmptyStates();
   }
 
   refreshLobbyFilters = applyLobbyFilters;
-  updateLobbyEmptyStates();
+  refreshLobbyRecommendations = () => {
+    applyPartnerRecommendations();
+    applyLobbyFilters();
+  };
+  applyPartnerRecommendations();
+  applyLobbyFilters();
 }
 
 function updateLobbyAvatar(account) {
@@ -1404,22 +1641,20 @@ function setupProfileEditor() {
 }
 
 function setupQuickMatch() {
-  const minSelect = document.getElementById("quickAgeMin");
-  const maxSelect = document.getElementById("quickAgeMax");
-  fillSelect(minSelect, Array.from({ length: 18 }, (_, i) => String(i + 18)), "最低年龄");
-  fillSelect(maxSelect, Array.from({ length: 18 }, (_, i) => String(i + 18)), "最高年龄");
-  minSelect.value = "18";
-  maxSelect.value = "35";
+  refreshMatchPreferenceSummary();
   document.getElementById("quickMatch").addEventListener("click", startQuickMatch);
 }
 
+// 速配条件不再让用户重复填写，直接读注册时选好的匹配偏好
 function getQuickMatchCriteria() {
+  const preferences = loadStoredPreferences();
   return {
-    country: document.getElementById("quickCountry").value,
-    activity: document.getElementById("quickActivity").value,
-    ageMin: Number(document.getElementById("quickAgeMin").value),
-    ageMax: Number(document.getElementById("quickAgeMax").value),
-    gender: document.querySelector('input[name="quickGender"]:checked')?.value ?? "不限",
+    countries: expandNationalities(preferences.nationalities),
+    activity: preferences.activity,
+    activityGroup: entertainmentGroupOf(preferences.activity),
+    ageMin: preferences.min,
+    ageMax: preferences.max,
+    gender: preferences.gender,
   };
 }
 
@@ -1439,15 +1674,17 @@ function startQuickMatch() {
 
   const criteria = getQuickMatchCriteria();
   trackEvent("quick_match_start", {
-    country: criteria.country,
+    country: [...criteria.countries].join(",") || "不限",
     activity: criteria.activity,
     ageMin: criteria.ageMin,
     ageMax: criteria.ageMax,
     gender: criteria.gender,
   });
   const candidates = matchUsers.filter((user) => {
-    const countryOk = criteria.country === "不限" || user.country === criteria.country;
-    const activityOk = criteria.activity === "不限" || user.activity === criteria.activity;
+    const countryOk = criteria.countries.size === 0 || criteria.countries.has(user.country);
+    const activityOk = !criteria.activity || criteria.activity === "不限" ||
+      user.activity === criteria.activity ||
+      entertainmentGroupOf(user.activity) === criteria.activityGroup;
     const ageOk = user.age >= criteria.ageMin && user.age <= criteria.ageMax;
     const genderOk = criteria.gender === "不限" || user.gender === criteria.gender;
     const blockedOk = typeof isBlockedByName === "function" ? !isBlockedByName(user.name) : true;
@@ -1734,18 +1971,21 @@ function reviewRisk(text) {
   return { level: "safe" };
 }
 
-function showRiskAlert(level) {
-  if (level === "safe") {
+function showRiskAlert(risk) {
+  const result = typeof risk === "string" ? { level: risk, category: null } : risk;
+  if (!result || result.level === "safe") {
     riskAlert.className = "risk-alert";
     riskAlert.textContent = "";
     return;
   }
-  riskAlert.className = `risk-alert ${level}`;
-  riskAlert.textContent = translateSource(
-    level === "high"
-      ? "内容不符合社区规范，请修改"
-      : "该内容可能引起不适，请谨慎发送"
-  );
+  riskAlert.className = `risk-alert ${result.level}`;
+  riskAlert.textContent = riskMessageFor(result);
+}
+
+function riskMessageFor(risk) {
+  if (!risk || risk.level === "safe") return "";
+  const message = riskMessages[risk.category] ?? (risk.level === "high" ? riskMessages.high : riskMessages.low);
+  return translateSource(message);
 }
 
 function reportRisk(text, level) {
@@ -1807,7 +2047,7 @@ async function sendTextMessage() {
   const text = voiceTextInput.value.trim();
   if (!text) return;
   const risk = reviewRisk(text);
-  showRiskAlert(risk.level);
+  showRiskAlert(risk);
   if (risk.level === "high") {
     reportRisk(text, "high");
     return;
@@ -1870,7 +2110,7 @@ function setupVoiceRoom() {
     clearTimeout(riskScanTimer);
     riskScanTimer = setTimeout(() => {
       const risk = reviewRisk(voiceTextInput.value);
-      showRiskAlert(risk.level);
+      showRiskAlert(risk);
     }, 250);
   });
   document.getElementById("viewSessionResult").addEventListener("click", () => {

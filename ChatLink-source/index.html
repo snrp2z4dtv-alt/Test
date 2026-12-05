@@ -7,6 +7,7 @@
   <title>ChatLink · 跨国兴趣娱乐社交</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <main id="app">
@@ -735,76 +736,10 @@
             </div>
             <div class="quick-match-panel">
               <p class="match-title">遇见此刻想聊的人</p>
-              <p class="match-subtitle">设置筛选条件，开始一场同频对话</p>
+              <p class="match-subtitle">根据你的注册偏好推荐</p>
 
-              <div class="quick-match-filters">
-                <label class="quick-field">
-                  <span>目标国家</span>
-                  <div class="select-wrap">
-                    <select id="quickCountry">
-                      <option value="不限">不限</option>
-                      <option value="日本">日本</option>
-                      <option value="韩国">韩国</option>
-                      <option value="美国">美国</option>
-                      <option value="法国">法国</option>
-                      <option value="德国">德国</option>
-                      <option value="西班牙">西班牙</option>
-                      <option value="巴西">巴西</option>
-                      <option value="澳大利亚">澳大利亚</option>
-                      <option value="印度">印度</option>
-                      <option value="挪威">挪威</option>
-                    </select>
-                    <span class="select-chevron" aria-hidden="true"></span>
-                  </div>
-                </label>
-
-                <label class="quick-field">
-                  <span>娱乐类型</span>
-                  <div class="select-wrap">
-                    <select id="quickActivity">
-                      <option value="不限">不限</option>
-                      <option value="闲聊">闲聊</option>
-                      <option value="组队游戏">组队游戏</option>
-                      <option value="唱歌">唱歌</option>
-                      <option value="视频互动">视频互动</option>
-                      <option value="一起看直播">一起看直播</option>
-                    </select>
-                    <span class="select-chevron" aria-hidden="true"></span>
-                  </div>
-                </label>
-
-                <div class="quick-field">
-                  <span>年龄区间</span>
-                  <div class="age-range quick-age">
-                    <div class="select-wrap">
-                      <select id="quickAgeMin" aria-label="最小年龄"><option value="18">18</option></select>
-                      <span class="select-chevron" aria-hidden="true"></span>
-                    </div>
-                    <span class="range-separator">至</span>
-                    <div class="select-wrap">
-                      <select id="quickAgeMax" aria-label="最大年龄"><option value="35">35</option></select>
-                      <span class="select-chevron" aria-hidden="true"></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="quick-field">
-                  <span>目标性别</span>
-                  <div class="choice-row quick-gender">
-                    <label class="choice-pill">
-                      <input type="radio" name="quickGender" value="男">
-                      <span>男</span>
-                    </label>
-                    <label class="choice-pill">
-                      <input type="radio" name="quickGender" value="女">
-                      <span>女</span>
-                    </label>
-                    <label class="choice-pill">
-                      <input type="radio" name="quickGender" value="不限" checked>
-                      <span>不限</span>
-                    </label>
-                  </div>
-                </div>
+              <div class="match-preference-summary" id="matchPreferenceSummary" aria-label="当前匹配偏好">
+                <div class="pref-pills" id="matchPreferencePills"></div>
               </div>
 
               <button id="quickMatch" class="match-button" type="button">
@@ -945,7 +880,7 @@
           <div class="lobby-panel-head">
             <div>
               <h2>推荐搭子</h2>
-              <p>从共同爱好开始认识</p>
+              <p>根据你的注册偏好推荐</p>
             </div>
             <div class="lobby-filters" role="group" aria-label="搭子筛选">
               <button class="filter-chip active" type="button" data-partner-filter="全部">全部</button>
@@ -957,7 +892,7 @@
           </div>
 
           <div class="partner-grid">
-            <article class="lobby-card partner-card" data-partner-category="游戏" data-online="true" data-friend-id="m1">
+            <article class="lobby-card partner-card" data-partner-category="游戏" data-online="true" data-partner-gender="女" data-friend-id="m1">
               <div class="partner-avatar avatar-violet"><span>Y</span><i class="online-dot"></i></div>
               <div class="partner-main">
                 <div class="partner-name-row"><h3>Yuki</h3><span class="flag" title="日本">🇯🇵</span></div>
@@ -968,7 +903,7 @@
               <button class="invite-button" type="button">发起邀约</button>
             </article>
 
-            <article class="lobby-card partner-card" data-partner-category="音乐" data-online="true" data-friend-id="m2">
+            <article class="lobby-card partner-card" data-partner-category="音乐" data-online="true" data-partner-gender="女" data-friend-id="m2">
               <div class="partner-avatar avatar-sky"><span>M</span><i class="online-dot"></i></div>
               <div class="partner-main">
                 <div class="partner-name-row"><h3>Mia</h3><span class="flag" title="韩国">🇰🇷</span></div>
@@ -979,7 +914,7 @@
               <button class="invite-button" type="button">发起邀约</button>
             </article>
 
-            <article class="lobby-card partner-card" data-partner-category="旅行" data-online="false" data-friend-id="m7">
+            <article class="lobby-card partner-card" data-partner-category="旅行" data-online="false" data-partner-gender="男" data-friend-id="m7">
               <div class="partner-avatar avatar-coral"><span>K</span></div>
               <div class="partner-main">
                 <div class="partner-name-row"><h3>Kai</h3><span class="flag" title="澳大利亚">🇦🇺</span></div>
@@ -990,7 +925,7 @@
               <button class="invite-button" type="button">发起邀约</button>
             </article>
 
-            <article class="lobby-card partner-card" data-partner-category="游戏" data-online="true" data-friend-id="m9">
+            <article class="lobby-card partner-card" data-partner-category="游戏" data-online="true" data-partner-gender="男" data-friend-id="m9">
               <div class="partner-avatar avatar-indigo"><span>R</span><i class="online-dot"></i></div>
               <div class="partner-main">
                 <div class="partner-name-row"><h3>Ravi</h3><span class="flag" title="印度">🇮🇳</span></div>
@@ -1001,7 +936,7 @@
               <button class="invite-button" type="button">发起邀约</button>
             </article>
 
-            <article class="lobby-card partner-card" data-partner-category="音乐" data-online="false" data-friend-id="m10">
+            <article class="lobby-card partner-card" data-partner-category="音乐" data-online="false" data-partner-gender="女" data-friend-id="m10">
               <div class="partner-avatar avatar-mint"><span>E</span></div>
               <div class="partner-main">
                 <div class="partner-name-row"><h3>Elena</h3><span class="flag" title="西班牙">🇪🇸</span></div>
@@ -1012,7 +947,7 @@
               <button class="invite-button" type="button">发起邀约</button>
             </article>
 
-            <article class="lobby-card partner-card" data-partner-category="旅行" data-online="true" data-friend-id="m8">
+            <article class="lobby-card partner-card" data-partner-category="旅行" data-online="true" data-partner-gender="女" data-friend-id="m8">
               <div class="partner-avatar avatar-blue"><span>N</span><i class="online-dot"></i></div>
               <div class="partner-main">
                 <div class="partner-name-row"><h3>Nora</h3><span class="flag" title="挪威">🇳🇴</span></div>
@@ -1433,7 +1368,7 @@
       <button id="preferenceClose" class="modal-close" type="button" aria-label="关闭匹配偏好弹窗">×</button>
       <p class="card-kicker">MATCH PREFERENCES</p>
       <h2 id="preferenceModalTitle">调整匹配偏好</h2>
-      <p class="preference-description">设置你希望匹配的年龄、性别与娱乐方式</p>
+      <p class="preference-description">设置你希望匹配的国家、年龄、性别与娱乐方式</p>
 
       <form id="preferenceForm" class="preference-form" novalidate>
         <div class="field" data-field="preferenceAge">
@@ -1486,6 +1421,22 @@
               <option value="一起看直播">一起看直播</option>
             </select>
             <span class="select-chevron" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="field" data-field="preferenceNationality">
+          <label id="preferenceNationalityLabel">目标国家 <small>可多选</small></label>
+          <div class="checkbox-chips" role="group" aria-labelledby="preferenceNationalityLabel">
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="日本"><span>日本</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="韩国"><span>韩国</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="美国"><span>美国</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="法国"><span>法国</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="德国"><span>德国</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="西班牙"><span>西班牙</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="巴西"><span>巴西</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="澳大利亚"><span>澳大利亚</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="印度"><span>印度</span></label>
+            <label class="choice-chip"><input type="checkbox" name="preferenceNationalities" value="挪威"><span>挪威</span></label>
           </div>
         </div>
 

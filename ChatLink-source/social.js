@@ -746,11 +746,11 @@ async function sendClanMessage() {
   if (risk.level === "high") {
     reportRisk(text, "high");
     alert.className = "risk-alert high";
-    alert.textContent = translateSource("内容不符合社区规范，请修改");
+    alert.textContent = riskMessageFor(risk);
     return;
   }
   alert.className = `risk-alert ${risk.level === "low" ? "low" : ""}`;
-  alert.textContent = risk.level === "low" ? translateSource("该内容可能引起不适，请谨慎发送") : "";
+  alert.textContent = risk.level === "low" ? riskMessageFor(risk) : "";
 
   const clan = socialState.clans.find((item) => item.id === socialState.currentClanId);
   if (!clan) return;
